@@ -1,0 +1,16 @@
+# The manufacturer's firmware and everything cut from it: never publish.
+# The flash images also hold pictures stored inside the camera.
+/dump/
+/listings/
+/images/
+*.bin
+DestBin.bin
+
+# Built here (docs/howto.md)
+/build/
+/toolchain/
+/tools/third_party/hx3302b/out/
+__pycache__/
+*.o
+*.elf
+*.map

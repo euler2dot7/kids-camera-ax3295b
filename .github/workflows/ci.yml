@@ -1,0 +1,19 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No firmware tracked, links valid, Python compiles
+        run: python3 -I tools/check_repo.py
+      - name: The game compiles for the PC host
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-multilib
+          gcc -m32 -no-pie -fno-pic -O1 -Wall -Wextra -Werror -Wno-unused-function \
+            -I player -I game -o /tmp/host game/host/host.c
